@@ -1,0 +1,985 @@
+/* Texto ordenado con IA (ChatGPT) */
+/* Variables */
+
+:root {
+    --crema: #FFEDD8;
+    --rosa: #E1B8B8;
+    --triangulo: #CCABA0;
+    --titulo: #725252;
+    --texto: #2B2222;
+    --acento: #995A5A;
+    --negro: #000000;
+}
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--crema);
+    color: var(--texto);
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 10vh;
+    padding: 25px 70px;
+    font-family: 'IM Fell Double Pica', serif;
+}
+
+.logo,
+.logo a {
+    display: inline-block;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 40px;
+    color: var(--titulo);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover a {
+    transform: translateY(-5px) rotate(-3deg);
+}
+
+/* Navegación */
+
+nav {
+    display: flex;
+    gap: 60px;
+}
+
+nav a {
+    display: inline-block;
+    font-size: 24px;
+    color: var(--texto);
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    transform: translateY(-8px);
+}
+
+nav a.activo {
+    text-decoration: underline !important;
+    text-underline-offset: 6px;
+}
+
+/* Hero */
+
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+    padding-left: 360px;
+    background: radial-gradient(
+        ellipse at center,
+        #E1B8B8 0%,
+        #F2D5D5 25%,
+        #FFEDD8 60%
+    );
+}
+
+.hero h2 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 32px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.5px;
+    color: var(--texto);
+}
+
+.hero h1 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 110px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--titulo);
+}
+
+.contenido-central {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+.hero p {
+    width: 420px;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 28px;
+    line-height: 1.3;
+    color: var(--texto);
+}
+
+.anio {
+    margin-left: 40px;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 48px;
+    color: var(--titulo);
+}
+
+/* Botón */
+
+.btn-proyectos {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 240px;
+    height: 65px;
+    margin-top: 35px;
+    margin-bottom: 10px;
+    border: none;
+    background-color: var(--acento);
+    color: white;
+    cursor: pointer;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 24px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+/* Botón */
+
+.btn-proyectos:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Triángulos */
+
+.triangulo {
+    position: absolute;
+    width: 190px;
+    height: 500px;
+    background-color: var(--triangulo);
+}
+
+.izquierda {
+    left: 0;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.derecha {
+    right: 0;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* Accesos */
+
+.accesos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 14vh;
+    padding: 0 120px;
+    border-top: 1px solid #A88F82;
+    background-color: var(--crema);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.item-icono {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.item-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-texto h3 {
+    margin: 0 0 4px;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: var(--titulo);
+}
+
+.item-texto p {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--texto);
+}
+
+.accesos a.item {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Navegación */
+
+nav a.activo {
+    text-decoration: underline;
+    text-decoration-color: var(--texto);
+    text-underline-offset: 6px;
+}
+
+/* Índice */
+
+.contenedor-indice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 80vh;
+    padding: 60px 10% 0;
+    box-sizing: border-box;
+}
+
+.columna-titulo-indice {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.columna-titulo-indice h1 {
+    margin: 0;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 80px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--titulo);
+}
+
+.columna-lista-indice {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 550px;
+}
+
+.fila-indice {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--acento);
+}
+
+.numero-indice {
+    min-width: 40px;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 55px;
+    font-weight: 350;
+    line-height: 1;
+    color: var(--titulo);
+}
+
+.texto-indice {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.texto-indice h2 {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 23px;
+    font-weight: 60;
+    color: var(--texto);
+}
+
+.texto-indice p {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--texto);
+}
+
+/* Sobre mí */
+
+.contenedor-sobremi {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 80vh;
+    padding-right: 8%;
+    padding-left: 0;
+    box-sizing: border-box;
+    gap: 40px;
+}
+
+.columna-foto {
+    display: flex;
+    flex: 1.2;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+}
+
+.contenedor-imagen-perfil {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    background-color: var(--acento);
+    clip-path: polygon(0% 0%, 60% 0%, 90% 50%, 60% 100%, 0% 100%);
+}
+
+.foto-perfil {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.columna-texto-sobremi {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.encabezado-sobremi h1 {
+    margin: 0 0 10px;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--titulo);
+    margin-top: 70px;
+}
+
+.linea-decorativa {
+    width: 60px;
+    height: 1px;
+    background-color: var(--acento);
+}
+
+.biografia {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.biografia p {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--texto);
+}
+
+.datos-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.fila-dato {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icono-dato {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.texto-dato {
+    display: flex;
+    flex-direction: column;
+}
+
+.texto-dato .linea-principal {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 19px;
+    color: var(--texto);
+}
+
+.texto-dato .linea-secundaria {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 17px;
+    color: var(--titulo);
+}
+
+/* Proyectos */
+
+.contenedor-proyectos {
+    position: relative;
+    margin-top: 50px;
+    padding: 0 8%;
+}
+
+.titulo-editorial {
+    display: inline-block;
+    width: 6%;
+    margin-bottom: 0;
+    margin-left: 50px;
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--acento);
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--titulo);
+}
+
+.header-proyectos p {
+    margin-top: 20px;
+    margin-left: 50px;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 20px;
+    color: #000;
+}
+
+.texto-interior-rectangulo {
+    margin: 0;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--texto);
+}
+
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 350px);
+    gap: 78px;
+    margin: 60px 0 0 50px;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 350px;
+    height: 450px;
+    padding: 20px;
+    background-color: #d1b9b9;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    will-change: transform;
+}
+
+.tarjeta:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 40px;
+}
+
+.tarjeta img,
+.tarjeta h3,
+.tarjeta .flecha {
+    transform: none !important;
+    transition: none;
+}
+
+.flecha {
+    margin-top: 20px;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.inv {
+    background-color: #CCABA0;
+}
+
+.imp {
+    background-color: #E1B8B8;
+}
+
+.prog {
+    background-color: #BC9E9E;
+}
+
+/* Investigación */
+
+.contenedor-detalle {
+    display: flex;
+    flex-direction: column;
+    padding: 50px 8%;
+}
+
+.contenido-detalle {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    margin-top: 50px;
+    padding: 0 50px;
+}
+
+.texto-proyecto {
+    flex: 1;
+}
+
+.foto-investigacion {
+    flex: 1;
+    max-width: 600px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.titulo-seccion {
+    margin-bottom: 40px;
+    margin-left: 50px !important;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-align: left !important;
+    color: var(--titulo);
+}
+
+.texto-proyecto p {
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 30px;
+    margin-left: 50px;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--texto);
+}
+
+.nombre-proyecto {
+    margin: 20px 0;
+    margin-left: 50px !important;
+    font-size: 28px;
+    font-weight: 100;
+    color: var(--texto);
+}
+
+.triangulo-izquierda {
+    position: absolute;
+    top: 420px;
+    left: 0;
+    z-index: -1;
+    width: 150px;
+    height: 400px;
+    background-color: var(--triangulo);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Impresión 3D */
+
+.titulo-seccion-impresion {
+    margin-bottom: 20px;
+    margin-left: 0;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--titulo);
+}
+
+.nombre-proyecto-impresion {
+    margin-bottom: 20px;
+    margin-left: 18px !important;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 28px;
+    font-weight: 100;
+    color: var(--texto);
+}
+
+.texto-detalle-proyecto {
+    width: 100%;
+    max-width: none;
+    margin: -20px 0 0;
+    padding: 0;
+}
+
+.descripcion-proyecto-impresion {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 30px;
+    margin-left: 18px !important;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: left;
+    color: var(--texto);
+}
+
+.triangulo-derecha {
+    position: absolute;
+    top: 400px;
+    right: 0;
+    z-index: -1;
+    width: 150px;
+    height: 400px;
+    background-color: var(--triangulo);
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.flecha-volver {
+    position: relative;
+    z-index: 10;
+    display: inline-block;
+    width: fit-content;
+    margin-left: 8px;
+    padding-top: 20px;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    font-size: 30px;
+    color: var(--titulo);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.flecha-volver:hover {
+    transform: translateY(-8px);
+}
+
+.contenido-apilado {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: -50px;
+    padding: 0 8%;
+}
+
+.galeria-3d {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    margin-top: -50px;
+    padding: 20px;
+}
+
+.foto-3d {
+    width: 100%;
+    height: 300px;
+    padding: 15px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+/*PROGRAMACION*/
+
+/* Título de la sección PROGRAMACIÓN */
+.titulo-seccion-programacion {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    color: #725252;
+    margin-left: 8%; /* Alineado con el margen general */
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    margin-top: -50px;
+}
+
+/* Subtítulo: Nombre del proyecto (Programación) */
+.nombre-proyecto-programacion h2{
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 28px;
+    color: #2B2222;
+    margin-bottom: 20px; /* Separación antes del texto */
+    font-weight: 100;
+    text-align: left; /* Aseguramos alineación izquierda */
+}
+
+/* Descripción del proyecto (Programación) */
+.descripcion-proyecto-programacion {
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #2B2222;
+    text-align: left;
+    margin: 0;
+}
+
+/* Contenedor central del texto */
+.texto-proyecto-programacion {
+    flex: 0 1 auto; /* Esto hace que el texto ocupe el centro */
+    max-width: 450px;
+}
+
+/* Contenedor padre */
+.bloque-dos-columnas {
+    width: 1200px;           /* Un poco más ancho para dar espacio a ambos */
+    margin: 50px auto 0 40px; 
+    overflow: hidden;
+}
+
+/* Columna de texto: Aumentamos el width para que sea más largo */
+.columna-texto {
+    display: inline-block;
+    width: 450px;            /* Subido de 350px a 450px para dar más espacio */
+    vertical-align: top;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+/* Columna de video: Ajustamos el margen para alejarlo más del texto */
+.columna-video {
+    display: inline-block;
+    width: 650px;            
+    vertical-align: top;
+    margin-top: 30px;
+    margin-left: 75px;      /* Subido de 75px a 100px para mover el video más a la derecha */
+}
+
+.video-horizontal {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.triangulo-derecha {         /* Cambiamos left por right */
+    top: 70px;       /* Mantén la misma altura para consistencia */
+    width: 150px;
+    height: 400px;
+}
+
+/*CONTACTO*/
+
+/* Contenedor principal que divide en dos */
+.contenedor-principal-contacto {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    max-width: 1200px;
+    margin: 100px auto !important; /* Centra el bloque en la pantalla */
+    padding: 0 50px;
+}
+
+/* Columna Izquierda (Imagen) */
+.columna-imagen {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start; /* Cambiado de 'center' a 'flex-start' */
+    padding-left: 0;         /* Ajusta esto para acercarlo al borde izquierdo */
+}
+.imagen-sobre {
+    width: 100%;
+    max-width: 1000px; /* Ajusta este valor al tamaño que quieras del sobre */
+    height: auto;
+    margin-top: -50px;
+    margin-left: -30px;
+}
+
+/* Columna Derecha (Texto) */
+.columna-info {
+    flex: 1;
+    padding-left: 80px;
+}
+
+.datos-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;                    /* Esto junta los iconos verticalmente */
+}
+
+/* Estilos de texto */
+.titulo-contacto {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    color: #725252;
+    margin-bottom: 30px;        /* Aumentado para separar del subtítulo */
+    border-bottom: 1px solid var(--acento); /* Línea más visible */
+    padding-bottom: 0px;
+    width: 80px;
+    padding-right: 20px;
+}
+
+.subtitulo-contacto {
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.fila-dato {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+/* Programación */
+
+.titulo-seccion-programacion {
+    margin-top: -50px;
+    margin-bottom: 20px;
+    margin-left: 8%;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--titulo);
+}
+
+.nombre-proyecto-programacion h2 {
+    margin-bottom: 20px;
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 28px;
+    font-weight: 100;
+    text-align: left;
+    color: var(--texto);
+}
+
+.descripcion-proyecto-programacion {
+    margin: 0;
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: left;
+    color: var(--texto);
+}
+
+.texto-proyecto-programacion {
+    flex: 0 1 auto;
+    max-width: 450px;
+}
+
+.bloque-dos-columnas {
+    width: 1200px;
+    margin: 50px auto 0 40px;
+    overflow: hidden;
+}
+
+.columna-texto {
+    display: inline-block;
+    width: 450px;
+    margin-top: 20px;
+    margin-left: 20px;
+    vertical-align: top;
+}
+
+.columna-video {
+    display: inline-block;
+    width: 650px;
+    margin-top: 30px;
+    margin-left: 75px;
+    vertical-align: top;
+}
+
+.video-horizontal {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.triangulo-derecha {
+    top: 70px;
+    width: 150px;
+    height: 400px;
+}
+
+/* Contacto */
+
+.contenedor-principal-contacto {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    max-width: 1200px;
+    margin: 100px auto !important;
+    padding: 0 50px;
+}
+
+.columna-imagen {
+    display: flex;
+    flex: 1;
+    justify-content: flex-start;
+    padding-left: 0;
+}
+
+.imagen-sobre {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin-top: -50px;
+    margin-left: -30px;
+}
+
+.columna-info {
+    flex: 1;
+    padding-left: 80px;
+}
+
+.datos-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.titulo-contacto {
+    width: 80px;
+    margin-bottom: 30px;
+    padding-right: 20px;
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--acento);
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 65px;
+    font-weight: 300;
+    color: var(--titulo);
+}
+
+.subtitulo-contacto {
+    margin-bottom: 40px;
+    font-size: 20px;
+}
+
+.fila-dato {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 18px;
+}
